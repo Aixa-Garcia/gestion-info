@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Menú raíz: aparece en la barra principal de Odoo -->
+    <menuitem id="menu_gestion_info_root"
+              name="Gestión INFO"
+              sequence="10"/>
+
+    <!-- Submenú: Equipos -->
+    <menuitem id="menu_equipo"
+              name="Equipos"
+              parent="menu_gestion_info_root"
+              action="action_equipo"
+              sequence="10"/>
+
+    <!-- Submenú: Técnicos -->
+    <menuitem id="menu_tecnico"
+              name="Técnicos"
+              parent="menu_gestion_info_root"
+              action="action_tecnico"
+              sequence="20"/>
+
+</odoo>

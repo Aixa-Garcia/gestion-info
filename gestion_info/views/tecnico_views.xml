@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ======================== -->
+    <!-- VISTA LISTA - Técnicos   -->
+    <!-- ======================== -->
+    <record id="view_tecnico_list" model="ir.ui.view">
+        <field name="name">info.tecnico.list</field>
+        <field name="model">info.tecnico</field>
+        <field name="arch" type="xml">
+            <tree string="Técnicos INFO">
+                <field name="nombre"/>
+                <field name="especialidad"/>
+                <field name="email"/>
+                <field name="telefono"/>
+                <field name="equipos_count" string="Equipos"/>
+                <field name="activo"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ========================== -->
+    <!-- VISTA FORMULARIO - Técnico -->
+    <!-- ========================== -->
+    <record id="view_tecnico_form" model="ir.ui.view">
+        <field name="name">info.tecnico.form</field>
+        <field name="model">info.tecnico</field>
+        <field name="arch" type="xml">
+            <form string="Técnico">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="nombre" placeholder="Nombre del técnico..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Datos de contacto">
+                            <field name="email"/>
+                            <field name="telefono"/>
+                        </group>
+                        <group string="Información profesional">
+                            <field name="especialidad"/>
+                            <field name="activo"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Equipos asignados">
+                            <field name="equipo_ids">
+                                <tree>
+                                    <field name="codigo"/>
+                                    <field name="nombre"/>
+                                    <field name="tipo"/>
+                                    <field name="ubicacion"/>
+                                    <field name="estado"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notas">
+                            <field name="notas" placeholder="Observaciones sobre el técnico..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ==================== -->
+    <!-- ACCION - Técnicos    -->
+    <!-- ==================== -->
+    <record id="action_tecnico" model="ir.actions.act_window">
+        <field name="name">Técnicos</field>
+        <field name="res_model">info.tecnico</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ¡Añade tu primer técnico!
+            </p>
+        </field>
+    </record>
+
+</odoo>

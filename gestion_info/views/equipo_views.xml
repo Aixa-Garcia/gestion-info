@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ======================== -->
+    <!-- VISTA LISTA - Equipos    -->
+    <!-- ======================== -->
+    <record id="view_equipo_list" model="ir.ui.view">
+        <field name="name">info.equipo.list</field>
+        <field name="model">info.equipo</field>
+        <field name="arch" type="xml">
+            <tree string="Equipos INFO"
+                  decoration-success="estado == 'operativo'"
+                  decoration-danger="estado == 'averiado'"
+                  decoration-info="estado == 'mantenimiento'"
+                  decoration-muted="estado == 'baja'">
+                <field name="codigo"/>
+                <field name="nombre"/>
+                <field name="tipo"/>
+                <field name="ubicacion"/>
+                <field name="sistema_operativo"/>
+                <field name="tecnico_id"/>
+                <field name="fecha_adquisicion"/>
+                <field name="estado"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ========================== -->
+    <!-- VISTA FORMULARIO - Equipo  -->
+    <!-- ========================== -->
+    <record id="view_equipo_form" model="ir.ui.view">
+        <field name="name">info.equipo.form</field>
+        <field name="model">info.equipo</field>
+        <field name="arch" type="xml">
+            <form string="Equipo INFO">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="codigo" string="Código"/>
+                        <h1>
+                            <field name="codigo" placeholder="Ej: PC-001"/>
+                        </h1>
+                        <h2>
+                            <field name="nombre" placeholder="Nombre del equipo..."/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group string="Información del equipo">
+                            <field name="tipo"/>
+                            <field name="ubicacion"/>
+                            <field name="sistema_operativo"/>
+                            <field name="fecha_adquisicion"/>
+                        </group>
+                        <group string="Estado y responsable">
+                            <field name="tecnico_id"/>
+                            <field name="estado"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Descripción">
+                            <field name="descripcion" placeholder="Descripción del equipo, características, observaciones..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ======================== -->
+    <!-- VISTA KANBAN - Equipos   -->
+    <!-- ======================== -->
+    <record id="view_equipo_kanban" model="ir.ui.view">
+        <field name="name">info.equipo.kanban</field>
+        <field name="model">info.equipo</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="estado">
+                <field name="nombre"/>
+                <field name="codigo"/>
+                <field name="tipo"/>
+                <field name="ubicacion"/>
+                <field name="tecnico_id"/>
+                <field name="estado"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <strong><field name="nombre"/></strong>
+                                <div><field name="codigo"/></div>
+                                <div>Tipo: <field name="tipo"/></div>
+                                <div>Ubicación: <field name="ubicacion"/></div>
+                                <div>Técnico: <field name="tecnico_id"/></div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ==================== -->
+    <!-- ACCION - Equipos     -->
+    <!-- ==================== -->
+    <record id="action_equipo" model="ir.actions.act_window">
+        <field name="name">Equipos</field>
+        <field name="res_model">info.equipo</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ¡Añade tu primer equipo informático!
+            </p>
+        </field>
+    </record>
+
+</odoo>
